@@ -3,9 +3,10 @@ import { NextResponse } from "next/server";
 import pool from "@/lib/db";
 import { verifySessionToken } from "@/lib/auth";
 
+
+
 export async function GET() {
     try {
-        // Browser ki session cookie read karna
         const cookieStore = await cookies();
         const token = cookieStore.get("stylecart_session")?.value;
 
@@ -16,7 +17,6 @@ export async function GET() {
             }, { status: 401 });
         }
 
-        // Token verify karna
         const session = await verifySessionToken(token);
 
         if (!session) {
@@ -26,7 +26,6 @@ export async function GET() {
             }, { status: 401 });
         }
 
-        // Customer database se fetch karna
         const [customers] = await pool.query(
             `SELECT id, name, email, phone, status
              FROM customers
